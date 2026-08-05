@@ -150,7 +150,9 @@ export function LeadCaptureScreen() {
         {savedLead && (
           <div className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-5">
             <h2 className="text-base font-semibold text-teal-900">
-              Lead {savedLead.id} saved to the pipeline
+              {savedLead.id === 'DRAFT'
+                ? 'Draft saved — this lead is not in the pipeline yet'
+                : `Lead ${savedLead.id} saved to the pipeline`}
             </h2>
             <p className="mt-1 text-sm text-teal-800">
               {savedLead.values.firstName} {savedLead.values.lastName} · assigned to{' '}
